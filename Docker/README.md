@@ -176,3 +176,37 @@ Successfully connected Adminer to PostgreSQL using Docker Compose networking.
 - Multi-container deployment
 - Docker Networking
 - Debugging Docker errors
+
+# Docker Volumes
+
+## What is Docker Volume?
+A Docker Volume is a persistent storage mechanism used to store data outside the container.
+
+## Why use Docker Volume?
+- Data persists even if the container is deleted.
+- Easy backup and recovery.
+- Used by databases like PostgreSQL and MySQL.
+
+## Commands Learned
+
+docker volume ls
+docker compose up -d
+docker compose down
+docker exec -it postgres-volume psql -U gaurav -d companydb
+
+## Interview Questions
+
+Q. Why use Docker Volume?
+
+Answer:
+Docker Volume stores data outside the container. If the container is deleted, the data remains safe and can be reused by a new container.
+
+## Practical
+
+Created PostgreSQL container using Docker Compose.
+
+Created employee table.
+
+Inserted employee record.
+
+Verified data persistence.
