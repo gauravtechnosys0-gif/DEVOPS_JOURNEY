@@ -1,0 +1,53 @@
+version: "3.9"
+
+services:
+
+  website:
+    image: nginx
+    container_name: composev2-website
+
+    ports:
+      - "8093:80"
+
+    volumes:
+      - ./website/index.html:/usr/share/nginx/html/index.html
+
+    networks:
+      - company-network
+
+  postgres:
+    image: postgres:16
+    container_name: composev2-postgres
+
+    environment:
+      POSTGRES_USER: gaurav
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: companydb
+
+    ports:
+      - "5435:5432"
+
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+    networks:
+      - company-network
+
+  adminer:
+    image: adminer
+    container_name: composev2-adminer
+
+    ports:
+      - "8094:8080"
+
+    depends_on:
+      - postgres
+
+    networks:
+      - company-network
+
+volumes:
+  postgres-data:
+
+networks:
+  company-network:
